@@ -68,6 +68,19 @@ python examples/inkling2_sm86/smoke_test.py \
   --url http://127.0.0.1:8000 --image /path/to/image.png
 ```
 
+## Updating
+
+Fetch the next upstream tag and rebase the recipe branch:
+
+```bash
+git remote add upstream https://github.com/vllm-project/vllm.git  # once
+scripts/inkling2-sm86/update-upstream.sh v0.36.0
+```
+
+The script refuses a dirty worktree, then fetches the tag and rebases. If a
+future recipe file conflicts, resolve it against the new upstream and re-run
+the static checks and smoke test.
+
 ## Community sources
 
 See [COMMUNITY_OPTIMIZATIONS.md](COMMUNITY_OPTIMIZATIONS.md). The initial
