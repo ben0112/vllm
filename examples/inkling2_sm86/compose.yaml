@@ -1,0 +1,27 @@
+services:
+  vllm:
+    build: .
+    image: vllm-inkling2-sm86:0.35
+    container_name: vllm-inkling2-sm86
+    ports:
+      - "8000:8000"
+    ipc: host
+    volumes:
+      - ${MODEL_DIR:-/nvme/models}:/models:ro
+      - ${CACHE_DIR:-./.cache}:/root/.cache
+    environment:
+      MODEL: /models/Inkling-2-Mini
+      MAX_MODEL_LEN: ${MAX_MODEL_LEN:-262144}
+      MAX_NUM_SEQS: ${MAX_NUM_SEQS:-8}
+      MAX_NUM_BATCHED_TOKENS: ${MAX_NUM_BATCHED_TOKENS:-8192}
+      GPU_MEMORY_UTILIZATION: ${GPU_MEMORY_UTILIZATION:-0.92}
+      TP: ${TP:-2}
+      DSPARK: ${DSPARK:-1}
+      DISABLE_CUSTOM_ALL_REDUCE: ${DISABLE_CUSTOM_ALL_REDUCE:-0}
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              device_ids: ["2", "3"]
+              capabilities: [gpu]
