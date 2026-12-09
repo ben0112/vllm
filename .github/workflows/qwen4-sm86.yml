@@ -1,0 +1,26 @@
+name: qwen4-sm86-recipe
+
+on:
+  push:
+    paths:
+      - "examples/qwen4_sm86/**"
+      - "docs/qwen4_sm86/**"
+      - ".github/workflows/qwen4-sm86.yml"
+  pull_request:
+    paths:
+      - "examples/qwen4_sm86/**"
+      - "docs/qwen4_sm86/**"
+      - ".github/workflows/qwen4-sm86.yml"
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Shell syntax
+        run: bash -n examples/qwen4_sm86/serve.sh
+      - name: Recipe checks
+        run: python -m unittest discover -s examples/qwen4_sm86 -p "test_*.py"
