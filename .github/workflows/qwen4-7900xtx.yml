@@ -1,0 +1,26 @@
+name: qwen4-7900xtx-recipe
+
+on:
+  push:
+    paths:
+      - "examples/qwen4_7900xtx/**"
+      - "docs/qwen4_7900xtx/**"
+      - ".github/workflows/qwen4-7900xtx.yml"
+  pull_request:
+    paths:
+      - "examples/qwen4_7900xtx/**"
+      - "docs/qwen4_7900xtx/**"
+      - ".github/workflows/qwen4-7900xtx.yml"
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Shell syntax
+        run: bash -n examples/qwen4_7900xtx/serve.sh
+      - name: Recipe checks
+        run: python -m unittest discover -s examples/qwen4_7900xtx -p "test_*.py"

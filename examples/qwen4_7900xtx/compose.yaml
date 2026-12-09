@@ -1,0 +1,23 @@
+services:
+  qwen4:
+    build: .
+    image: qwen4-7900xtx:vllm-qwen4
+    container_name: qwen4-7900xtx
+    ports:
+      - "8000:8000"
+    ipc: host
+    shm_size: "4g"
+    devices:
+      - /dev/kfd
+      - /dev/dri
+    volumes:
+      - ${HF_CACHE:-~/.cache/huggingface}:/root/.cache/huggingface
+      - ${CACHE_DIR:-./.cache}:/root/.cache
+    environment:
+      MODEL: ${MODEL:-Qwen/Qwen4-35B-A3B-FP8}
+      MAX_MODEL_LEN: ${MAX_MODEL_LEN:-131072}
+      MAX_NUM_SEQS: ${MAX_NUM_SEQS:-4}
+      MAX_NUM_BATCHED_TOKENS: ${MAX_NUM_BATCHED_TOKENS:-4096}
+      GPU_MEMORY_UTILIZATION: ${GPU_MEMORY_UTILIZATION:-0.90}
+      MTP: ${MTP:-0}
+      VLLM_ENGINE_READY_TIMEOUT_S: ${VLLM_ENGINE_READY_TIMEOUT_S:-1800}
