@@ -9,10 +9,10 @@ dedicated Qwen4 image.
 | Item | Status |
 |---|---|
 | Upstream base | current `main` (Qwen4 recipe present) |
-| Official FP8 checkpoint | experimental on 2×3090; not validated by this fork |
+| Official FP8 checkpoint | **not viable on 2×3090**: loaded 19.3 GiB/card, only 0.29 GiB KV left at 0.90 utilization; 4K needs 0.35 GiB and fails |
 | Community SM86-Fast checkpoint | externally measured on 2×3090 by vLLM PR #72035 |
 | GPU | 2× RTX 3090, SM86, 24GB, TP2 |
-| Context | start at 131072; 262144 tested by the community profile |
+| Context | official profile default **2048**; community SM86-Fast profile can test 262K |
 | Vision | model is multimodal; `--language-model-only` disables vision |
 | KV cache | FP8 on SM86; native NVFP4 KV is not available on SM86 |
 
@@ -28,7 +28,7 @@ Start conservative:
 docker run --rm --gpus '"device=2,3"' --ipc=host --shm-size=4g \
   -p 8000:8000 \
   -e MODEL=Qwen/Qwen4-35B-A3B-FP8 \
-  -e MAX_MODEL_LEN=131072 \
+  -e MAX_MODEL_LEN=2048 \
   qwen4-sm86:vllm-main
 ```
 
@@ -46,7 +46,9 @@ checkpoint and a community Qwen4 patch, using the Qwen4 image/nightly:
 - Docker `--shm-size 4g`
 
 The fork includes the runnable recipe but does **not** vendor the community
-patch/checkpoint. Set `PROFILE=sm86-fast` to use those flags.
+patch/checkpoint. Set `PROFILE=sm86-fast` to use those flags. The official
+FP8 profile is only a 2K smoke recipe on 2×3090, not a usable long-context
+deployment.
 
 ## Important
 
