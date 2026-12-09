@@ -22,9 +22,9 @@ class RecipeTest(unittest.TestCase):
         ):
             self.assertIn(flag, text)
 
-    def test_default_context(self):
+    def test_default_context_4k(self):
         text = (ROOT / "serve.sh").read_text()
-        self.assertIn('MAX_MODEL_LEN="${MAX_MODEL_LEN:-262144}"', text)
+        self.assertIn('MAX_MODEL_LEN="${MAX_MODEL_LEN:-4096}"', text)
 
     def test_compose_is_two_gpu(self):
         text = (ROOT / "compose.yaml").read_text()

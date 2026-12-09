@@ -14,8 +14,8 @@ to keep rebasing onto upstream releases cheap.
 | Interconnect | NVLink preferred; PCIe needs `--disable-custom-all-reduce` and `NCCL_P2P_DISABLE=1` |
 | Text | Yes |
 | Vision | Yes, upstream FA2 fallback for SM86 (`vision.py`) |
-| Default context | **262,144** |
-| Long context | 196K–262K practical; 425K/1M are **not** promised by this branch |
+| Default context | **4,096** (official v0.35 base) |
+| Practical context | ~7.5K on this unpatched base (MAX_NUM_SEQS=1); 196K–262K needs the pinned community 3090 patch, not this branch |
 | Speculation | DSpark, bundled `mtp.safetensors` |
 | TensorRT-LLM / FlashInfer | not required |
 
@@ -29,8 +29,8 @@ duplicate those changes.
 
 - vLLM's 3090 path is **not performance-tuned** the way QEngine is. Expect
   lower single-stream decode and higher first-start JIT cost.
-- 425K/1M contexts need a custom small-chunk configuration and are not part of
-  the tested recipe.
+- 196K/425K/1M contexts are **not supported by this unpatched v0.35 recipe**.
+  The community 3090 build in `COMMUNITY_OPTIMIZATIONS.md` is required for those.
 - Vision is supported by the upstream path, but the 3090 vision path is much
   less exercised than Hopper/Blackwell. Run the smoke test before relying on it.
 - This branch is a recipe and maintenance skeleton, not a claim that every
