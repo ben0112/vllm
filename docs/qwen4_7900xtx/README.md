@@ -1,8 +1,11 @@
 # Qwen4-35B-A3B on 2× Radeon RX 7900 XTX (gfx1100)
 
-> **Experimental / tracking only.** vLLM does not yet have a production
-> Qwen4 RDNA3 path. The current production choice for this hardware is
-> Carnelian/Strata, not this recipe.
+> **Experimental / tracking only; tested 2026-12-10 and not runnable.**
+> The 2×7900 XTX test with the official FP8 checkpoint and
+> `vllm/vllm-openai-rocm:qwen4` failed during distributed initialization:
+> `NCCL error: unhandled cuda error` / `hipIpcGetMemHandle failed: invalid argument`.
+> The current production choice for this hardware is Carnelian/Strata, not
+> this recipe.
 
 ## Upstream status
 
@@ -29,8 +32,9 @@
 - `--dtype float16`, `--language-model-only`, prefix caching
 - No MTP by default; enable `MTP=1` only after validating the ROCm draft path
 
-It has **not** been GPU-tested. The 2×7900 XTX production remains model 94
-(Carnelian 0.1.75, 1M context).
+It has now been smoke-tested at 2K context and **fails before serving** at the
+NCCL/HIP IPC step. The 2×7900 XTX production remains model 94 (Carnelian
+0.1.75, 1M context).
 
 ## Run
 
